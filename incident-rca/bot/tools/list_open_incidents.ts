@@ -20,6 +20,7 @@ export default defineTool({
       if (incident && incident.status === "open") {
         incidents.push({
           id: incident.id,
+          kind: incident.kind ?? "outage",
           title: incident.title,
           service: incident.service,
           severity: incident.severity,

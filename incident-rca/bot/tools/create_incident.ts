@@ -11,9 +11,10 @@ import {
 } from "../lib/incident-store.js";
 
 export default defineTool({
-  description: prompt`
+    description: prompt`
     Create a new open incident and bind it to a Slack thread when
     channelId and threadTs are provided. Call once per new incident.
+    kind "bug" is a defect in this bot. Omit kind for a production outage.
   `,
   effect: "write",
   inputSchema: z.object({
@@ -24,6 +25,7 @@ export default defineTool({
     channelId: z.string().optional(),
     threadTs: z.string().optional(),
     evidence: z.array(z.string()).optional(),
+    kind: z.enum(["outage", "bug"]).optional(),
   }),
   async execute(input, ctx) {
     if (input.channelId && input.threadTs) {
@@ -47,6 +49,7 @@ export default defineTool({
       status: "open",
       channelId: input.channelId,
       threadTs: input.threadTs,
+      kind: input.kind ?? "outage",
       title: input.title,
       service: input.service,
       severity: input.severity,

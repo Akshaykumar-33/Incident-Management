@@ -2,9 +2,13 @@ import type { HostKvApi, JsonValue } from "@grok/agent-sdk";
 
 export type IncidentStatus = "open" | "resolved";
 
+export type IncidentKind = "outage" | "bug";
+
 export type Incident = {
   id: string;
   status: IncidentStatus;
+  /** Missing on records created before bug reports existed. Treat as outage. */
+  kind?: IncidentKind;
   channelId?: string;
   threadTs?: string;
   title: string;
@@ -14,6 +18,8 @@ export type Incident = {
   hypotheses: string[];
   evidence: string[];
   resolution?: string;
+  /** Set when a bug fix opens a pull request. Do not paste this into Slack. */
+  pullRequestUrl?: string;
   createdAt: string;
   updatedAt: string;
 };
