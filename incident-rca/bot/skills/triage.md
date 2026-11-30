@@ -8,8 +8,9 @@ description: Classify Slack messages as new incident, existing incident, or not 
 
 | Label | When |
 | --- | --- |
-| `new_incident` | Clear production impact, outage, error spike, or customer-facing failure, and it does not match an open incident |
+| `new_incident` | Clear production impact, outage, error spike, or customer-facing failure, and it does not match an open incident. Customer impact stays here even if the author uses the word "bug". |
 | `existing_incident` | Message adds evidence, status, or questions about an already open incident (same thread, or matching service + symptom) |
+| `bug_report` | A defect in this incident-rca bot: a file, tool, eval, stack trace, or playground/Slack screenshot of the bot behaving wrongly. No customer-facing outage. |
 | `not_incident` | Social chatter, questions with no impact, planning, or unrelated ops talk |
 
 ## Extract
@@ -31,7 +32,7 @@ description: Classify Slack messages as new incident, existing incident, or not 
 Return a compact block the parent can act on:
 
 ```text
-classification: new_incident|existing_incident|not_incident
+classification: new_incident|existing_incident|bug_report|not_incident
 incidentId: <id or none>
 title: ...
 service: ...
